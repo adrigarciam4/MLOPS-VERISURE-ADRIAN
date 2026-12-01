@@ -22,6 +22,14 @@ def test_quita_tiempos_imposibles():
     assert limpiar(df)["tiempo_resp_s"].min() > 0
 
 
+def test_quita_filas_sin_datos_clave():
+    df = eventos(
+        fecha_hora=pd.to_datetime(["2026-01-01 23:00", None]),
+        tipo_evento=["intrusion", None],
+    )
+    assert list(limpiar(df)["id_evento"]) == ["E1"]
+
+
 def test_falla_si_falta_columna():
     with pytest.raises(ValueError):
         limpiar(eventos().drop(columns=["provincia"]))
